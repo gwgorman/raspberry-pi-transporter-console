@@ -11,8 +11,8 @@ The successor systems now have separate homes:
 
 - [Madame Maxime Fortune-Teller Kiosk](https://github.com/gwgorman/madame-maxime-fortune-teller-kiosk)
   — the next public party-kiosk project.
-- [Gorman Office Console](https://github.com/gwgorman/gorman-office-console)
-  — the private standalone household telemetry display.
+- [Gorman Home Monitor](https://github.com/gwgorman/gorman-home-monitor)
+  — the current household telemetry and optional Sonos music dashboard.
 - [MAX.sys](https://github.com/gwgorman/max-sys)
   — the public reusable personality and event engine.
 
@@ -20,6 +20,23 @@ This repository remains the stable legacy Transporter and the behavior/source
 reference during extraction. Components move only after parity testing; the
 production Pi continues to launch this known-good application until its
 successors qualify independently.
+
+## Deployed source status — December 2026
+
+The normal kiosk now shows the browser-based
+[Gorman Home Monitor](https://github.com/gwgorman/gorman-home-monitor), served by
+PiDisplay1. Star Trek remains available for reversible demonstrations. The deployed
+launcher and Madame activation helper are preserved in `deploy/`; these files do
+not install or change a boot target simply by being checked out.
+
+`garage_feed.py` / `garage_warning.py` read the same office-hub Meross feed used by
+the kitchen. `satellite_telemetry.py` is now a thin LAN client of `shared_orbits.py`:
+set `HOME_ORBITS_URL=http://your-hub:8780/api/space` in the service environment. It
+never downloads orbit catalogs on each display. The hub owns upstream downloads,
+rate limiting and ephemerides. `legacy_satellite_telemetry.py` retains the prior
+standalone implementation as a test/reference; the console does not import it.
+Current DMX support shares the broker/controller used by Madame. Private tokens,
+device configuration and recordings remain outside the repository.
 
 A full-screen, touch-first sci-fi transporter console built for a Halloween party. It turns a Raspberry Pi, a 1080p touchscreen, and a speaker into an interactive prop with animated gauges, pattern-buffer displays, sound effects, and an intentionally overdramatic self-destruct sequence.
 

@@ -1,6 +1,6 @@
 import unittest
 
-from dmx_lighting import BLACKOUT, ParScene, Universe, WARM_AMBER
+from dmx_lighting import BLACKOUT, ParScene, Universe, WARM_AMBER, TRANSMIT_CHANNELS, PAR_ADDRESSES
 
 
 class ParSceneTests(unittest.TestCase):
@@ -17,18 +17,23 @@ class UniverseTests(unittest.TestCase):
         universe = Universe()
         scene = ParScene(40, 255, 80, 10)
         universe.set_par(1, scene)
-        universe.set_par(30, scene)
+        universe.set_par(7, scene)
         frame = universe.snapshot()
         self.assertEqual(frame[0], 0)
         self.assertEqual(frame[1:7], bytes(scene.channels()))
-        self.assertEqual(frame[30:36], bytes(scene.channels()))
+        self.assertEqual(frame[7:13], bytes(scene.channels()))
 
     def test_blackout_clears_every_channel(self):
         universe = Universe()
         universe.set_par(1, WARM_AMBER)
-        universe.set_par(30, WARM_AMBER)
+        universe.set_par(7, WARM_AMBER)
         universe.blackout()
-        self.assertEqual(universe.snapshot(), bytes(513))
+        self.assertEqual(universe.snapshot(), bytes(TRANSMIT_CHANNELS+1))
+
+    def test_explicit_full_universe_and_atomic_fixture_update(self):
+        universe=Universe(512);universe.set_pars(PAR_ADDRESSES,WARM_AMBER)
+        self.assertEqual(len(universe.snapshot()),513)
+        self.assertEqual(universe.snapshot()[1:7],universe.snapshot()[7:13])
 
     def test_rejects_out_of_range_fixture(self):
         universe = Universe()

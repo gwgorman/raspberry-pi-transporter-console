@@ -4,7 +4,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from satellite_telemetry import (
+from legacy_satellite_telemetry import (
     CACHE_MAX_AGE_SECONDS,
     CACHE_WARNING_SECONDS,
     STARLINK_BATCH_SIZE,
